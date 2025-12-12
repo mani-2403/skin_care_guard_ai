@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinGuard AI – Skin Cancer Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ SkinGuard AI</h1>
+            <p class="subtitle">Advanced Skin Cancer Detection System</p>
+        </header>
+
+        <div class="card">
+            <h2>Patient Information</h2>
+            <form id="patientForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="1" max="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Upload Skin Image</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="image" name="image" accept="image/*" required>
+                        <div class="file-upload-display">
+                            <span id="fileName">No file chosen</span>
+                            <button type="button" class="browse-btn">Browse</button>
+                        </div>
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="analyze-btn" id="analyzeBtn">
+                    <span>🔍 Analyze Skin Image</span>
+                </button>
+            </form>
+        </div>
+
+        <div id="resultCard" class="card result-card hidden">
+            <h2>Analysis Result</h2>
+            <div class="result-content">
+                <div class="result-badge" id="resultBadge">
+                    <span id="resultText"></span>
+                </div>
+                <div class="confidence-score">
+                    <label>Confidence Score:</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span id="confidenceText"></span>
+                </div>
+                <div class="prevention-tips">
+                    <h3>💡 Prevention Tips</h3>
+                    <p id="tipsText"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Analyzing image...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
